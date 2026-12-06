@@ -1,181 +1,198 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <meta name="theme-color" content="#f5f6f8">
-    <title>아카펠라 | 매니저</title>
-    <link rel="stylesheet" href="style.css?v=2">
-</head>
-
-<body>
-    <main class="shell manager">
-
-        <header>
-            <div>
-                <p class="eyebrow">ACAPELLA SYNC</p>
-                <h1>매니저</h1>
-            </div>
-            <span id="connection" class="pill">연결 중</span>
-        </header>
-
-        <!-- 매니저 로그인 -->
-        <section id="setup" class="panel" hidden>
-            <h2>매니저 로그인</h2>
-            <p class="muted">
-                공용 매니저 비밀번호를 입력해 주세요.
-                로그인 상태는 이 브라우저에 유지됩니다.
-            </p>
-
-            <form id="loginForm" class="login-form">
-                <label for="password">비밀번호</label>
-
-                <input type="password"
-                       id="password"
-                       autocomplete="current-password"
-                       required
-                       placeholder="매니저 비밀번호">
-
-                <!-- 비밀번호 힌트 수정하는 곳 -->
-                <p style="font-size: 13px; color: #888; margin: 4px 0;">
-                    비밀번호 힌트: 1234ㅂㅈㄷㄱ
-                </p>
-
-                <button id="loginButton" class="primary" type="submit">
-                    로그인
-                </button>
-            </form>
-
-            <p id="loginError" class="error" role="alert" hidden></p>
-        </section>
-
-        <!-- 매니저 계정 -->
-        <section id="account" class="panel" hidden>
-            <div class="section-head">
-                <div>
-                    <h2>매니저 계정</h2>
-                    <p id="accountState" class="muted small">권한 확인 중…</p>
-                </div>
-                <button id="logout">로그아웃</button>
-            </div>
-        </section>
-
-        <div id="managerGrid" class="manager-grid" hidden>
-
-            <!-- 전체 재생 -->
-            <section class="panel player">
-                <div class="section-head">
-                    <h2>전체 재생</h2>
-                    <span id="count" class="pill">0 / 0 준비</span>
-                </div>
-
-                <div id="time" class="clock">00:00 / 00:00</div>
-
-                <input id="seek"
-                       type="range"
-                       min="0"
-                       max="1"
-                       step="0.1"
-                       value="0"
-                       aria-label="전체 재생 위치"
-                       disabled>
-
-                <div class="time-label">
-                    <span id="seekValue">00:00</span>
-                    <span id="duration">00:00</span>
-                </div>
-
-                <div class="transport">
-                    <button id="play" class="primary" disabled>▶ 재생</button>
-                    <button id="pause" disabled>Ⅱ 일시 정지</button>
-                    <button id="stop" disabled>■ 정지</button>
-                    <button id="applySeek" disabled>구간 이동</button>
-                </div>
-
-                <button id="test" class="quiet" disabled>
-                    동기화 클릭음 테스트
-                </button>
-
-                <p id="state" class="status" role="status">
-                    연결 중입니다.
-                </p>
-            </section>
-
-            <!-- 참여 현황 -->
-            <section class="panel">
-                <h2>참여 현황</h2>
-
-                <div id="participants" class="track-list">
-                    <p class="muted">연결 중입니다.</p>
-                </div>
-
-                <button id="share" class="quiet">
-                    참여자 링크 복사
-                </button>
-            </section>
-
-            <!-- 음원 관리 -->
-            <section class="panel library">
-                <div class="section-head">
-                    <h2>음원 관리</h2>
-                    <button id="add" class="primary" disabled>
-                        ＋ 음원 등록
-                    </button>
-                </div>
-
-                <p class="muted small">
-                    선택한 음원만 참여자에게 다운로드됩니다.
-                    재생 중에는 음원 변경이 잠깁니다.
-                </p>
-
-                <div id="tracks" class="track-list"></div>
-            </section>
-
-        </div>
-
-        <p id="error" class="error" role="alert" hidden></p>
-
-        <footer>
-            음원은 공개 GitHub 저장소에 저장됩니다.
-            공개 가능한 파일만 등록해 주세요.
-        </footer>
-
-    </main>
-
-    <!-- 음원 등록 및 교체 창 -->
-    <dialog id="editDialog">
-        <form id="editForm">
-
-            <h2 id="dialogTitle">음원 등록</h2>
-
-            <label for="trackName">음원 이름</label>
-
-            <input id="trackName"
-                   maxlength="100"
-                   placeholder="예: 알토 1"
-                   required>
-
-            <label for="audioFile">오디오 파일 (최대 50 MB)</label>
-
-            <input id="audioFile"
-                   type="file"
-                   accept="audio/*,.mp3,.wav,.flac,.m4a,.aac,.ogg,.opus,.aif,.aiff,.webm">
-
-            <p id="fileHelp" class="muted small">
-                등록 전 현재 브라우저에서 재생 가능 여부를 확인합니다.
-            </p>
-
-            <p id="dialogError" class="error" hidden></p>
-
-            <div class="dialog-actions">
-                <button id="cancelEdit" type="button">취소</button>
-                <button id="submitEdit" class="primary" type="submit">저장</button>
-            </div>
-
-        </form>
-    </dialog>
-
-    <script type="module" src="manager.js?v=2"></script>
-
-</body>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+  <meta content="#f5f6f8" name="theme-color"/>
+  <title>
+   아카펠라 | 매니저
+  </title>
+  <link href="style.css?v=3" rel="stylesheet"/>
+ </head>
+ <body>
+  <main class="shell manager">
+   <header>
+    <div>
+     <p class="eyebrow">
+      ACAPELLA SYNC
+     </p>
+     <h1>
+      매니저
+     </h1>
+    </div>
+    <span class="pill" id="connection">
+     연결 중
+    </span>
+   </header>
+   <section class="panel" hidden="" id="setup">
+    <h2>
+     매니저 로그인
+    </h2>
+    <p class="muted">
+     공용 매니저 비밀번호를 입력해 주세요. 로그인 상태는 이 브라우저에 유지됩니다.
+    </p>
+    <form class="login-form" id="loginForm">
+     <label for="password">
+      비밀번호
+     </label>
+     <input autocomplete="current-password" id="password" placeholder="매니저 비밀번호" required="" type="password"/>
+     <!-- 기존에 사용하시던 비밀번호 힌트가 있다면 이 위치에 복원하세요. 실제 비밀번호 공개는 권장하지 않습니다. -->
+     <button class="primary" id="loginButton" type="submit">
+      로그인
+     </button>
+    </form>
+    <p class="error" hidden="" id="loginError" role="alert">
+    </p>
+   </section>
+   <section class="panel" hidden="" id="account">
+    <div class="section-head">
+     <div>
+      <h2>
+       매니저 계정
+      </h2>
+      <p class="muted small" id="accountState">
+       권한 확인 중…
+      </p>
+     </div>
+     <button id="logout">
+      로그아웃
+     </button>
+    </div>
+   </section>
+   <div class="manager-grid" hidden="" id="managerGrid">
+    <section class="panel song-panel" id="songControls">
+     <h2>
+      연습곡 선택
+     </h2>
+     <div class="song-tabs">
+      <button aria-pressed="true" disabled="" id="song1">
+       곡 1
+      </button>
+      <button aria-pressed="false" disabled="" id="song2">
+       곡 2
+      </button>
+     </div>
+     <div class="section-head song-heading">
+      <strong id="songTitle">
+       곡 1
+      </strong>
+      <button class="quiet" disabled="" id="renameSong">
+       제목 수정
+      </button>
+     </div>
+     <p class="muted small">
+      곡을 바꾸면 모든 참여자의 음원 목록이 자동으로 변경됩니다.
+     </p>
+    </section>
+    <section class="panel player">
+     <div class="section-head">
+      <h2>
+       전체 재생
+      </h2>
+      <span class="pill" id="count">
+       0 / 0 준비
+      </span>
+     </div>
+     <div class="clock" id="time">
+      00:00 / 00:00
+     </div>
+     <input aria-label="전체 재생 위치" disabled="" id="seek" max="1" min="0" step="0.1" type="range" value="0"/>
+     <div class="time-label">
+      <span id="seekValue">
+       00:00
+      </span>
+      <span id="duration">
+       00:00
+      </span>
+     </div>
+     <div class="transport">
+      <button class="primary" disabled="" id="play">
+       ▶ 재생
+      </button>
+      <button disabled="" id="pause">
+       Ⅱ 일시 정지
+      </button>
+      <button disabled="" id="stop">
+       ■ 정지
+      </button>
+      <button disabled="" id="applySeek">
+       구간 이동
+      </button>
+     </div>
+     <button class="quiet" disabled="" id="test">
+      동기화 클릭음 테스트
+     </button>
+     <p class="status" id="state" role="status">
+      연결 중입니다.
+     </p>
+    </section>
+    <section class="panel">
+     <h2>
+      참여 현황
+     </h2>
+     <div class="track-list" id="participants">
+      <p class="muted">
+       연결 중입니다.
+      </p>
+     </div>
+     <button class="quiet" id="share">
+      참여자 링크 복사
+     </button>
+    </section>
+    <section class="panel library">
+     <div class="section-head">
+      <h2>
+       음원 관리
+      </h2>
+     </div>
+     <p class="muted small">
+      선택한 음원만 참여자에게 다운로드됩니다. 재생 중에는 음원 변경이 잠깁니다.
+     </p>
+     <div class="track-list" id="tracks">
+     </div>
+     <div class="legacy-box" hidden="" id="legacyBox">
+      <h2>
+       기존 음원 연결
+      </h2>
+      <p class="muted small">
+       자동 분류하지 못한 기존 음원입니다. 빈 카테고리에 연결하면 파일을 다시 업로드하지 않아도 됩니다.
+      </p>
+      <div class="track-list" id="legacyTracks">
+      </div>
+     </div>
+    </section>
+   </div>
+   <p class="error" hidden="" id="error" role="alert">
+   </p>
+   <footer>
+    음원은 공개 GitHub 저장소에 저장됩니다. 공개 가능한 파일만 등록해 주세요.
+   </footer>
+  </main>
+  <dialog id="editDialog">
+   <form id="editForm">
+    <h2 id="dialogTitle">
+     음원 등록
+    </h2>
+    <label for="audioFile">
+     오디오 파일 (최대 50 MB)
+    </label>
+    <input accept="audio/*,.mp3,.wav,.flac,.m4a,.aac,.ogg,.opus,.aif,.aiff,.webm" id="audioFile" type="file"/>
+    <p class="muted small" id="fileHelp">
+     등록 전 현재 브라우저에서 재생 가능 여부를 확인합니다.
+    </p>
+    <p class="error" hidden="" id="dialogError">
+    </p>
+    <div class="dialog-actions">
+     <button id="cancelEdit" type="button">
+      취소
+     </button>
+     <button class="primary" id="submitEdit" type="submit">
+      저장
+     </button>
+    </div>
+   </form>
+  </dialog>
+  <script src="manager.js?v=3" type="module">
+  </script>
+ </body>
 </html>
